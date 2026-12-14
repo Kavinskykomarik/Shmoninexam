@@ -1,0 +1,41 @@
+@page "/Account/ManageProfile"
+@model Shmonin.Areas.Identity.Pages.Account.ManageModel
+@{
+    ViewData["Title"] = "Управление аккаунтом";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-1">@ViewData["Title"]</h1>
+    <h2 class="mb-4">Настройки вашего аккаунта</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="d-grid gap-2">
+                <a href="#" class="btn btn-primary text-start p-3 fw-bold">Пароль</a>
+                <a href="#" class="btn btn-outline-secondary text-start p-3 fw-bold" style="background:#fff; color:var(--fern-800); border-color:var(--fern-300);">
+                    Двухфакторная<br>аутентификация
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card p-4 shadow-sm">
+                <h3 class="mb-3">Изменить пароль</h3>
+                <div class="mb-3">
+                    <label class="form-label">Текущий пароль</label>
+                    <input type="password" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Новый пароль</label>
+                    <input type="password" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Подтвердить новый пароль</label>
+                    <input type="password" class="form-control" />
+                </div>
+                <button class="btn btn-primary w-100">Обновить пароль</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Shmonin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Shmonin.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">Shmonin🌿</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Главная</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">О нас</a>
+                        </li>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-danger fw-bold" asp-area="" asp-controller="Admin" asp-action="Index">Админ-Панель</a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const translations = {
+                "Manage your account": "Управление аккаунтом",
+                "Change your account settings": "Настройки вашего аккаунта",
+                "Profile": "Профиль",
+                "Password": "Пароль",
+                "Personal data": "Личные данные",
+                "Two-factor authentication": "Двухфакторная аутентификация",
+                "Delete account": "Удалить аккаунт",
+                "Username": "Имя пользователя",
+                "Phone number": "Номер телефона",
+                "Save": "Сохранить",
+                "Change password": "Сменить пароль",
+                "Update password": "Обновить пароль",
+                "Current password": "Текущий пароль",
+                "New password": "Новый пароль",
+                "Confirm new password": "Подтвердить новый пароль",
+                "Add authenticator app": "Добавить приложение-аутентификатор",
+                "Authenticator app": "Приложение-аутентификатор",
+                "Add": "Добавить",
+                "Download recovery codes": "Скачать коды восстановления",
+                "Generate recovery codes": "Сгенерировать коды восстановления",
+                "Disable 2FA": "Отключить 2FA",
+                "Forget this browser": "Забыть этот браузер",
+                "Reset recovery codes": "Сбросить коды восстановления",
+                "Two-factor authentication (2FA)": "Двухфакторная аутентификация (2FA)",
+                "Show recovery codes": "Показать коды восстановления",
+                "Your password has been changed.": "Ваш пароль изменён.",
+                "Your profile has been updated": "Профиль обновлён",
+                "Settings": "Настройки",
+                "Account": "Аккаунт",
+                "Email": "Электронная почта",
+                "The password and confirmation password do not match.": "Пароли не совпадают.",
+                "Personal Data": "Личные данные",
+                "Your account contains personal data that you have given us. This page allows you to download or delete that data.": 
+                    "Ваш аккаунт содержит личные данные, которые вы нам предоставили. На этой странице вы можете скачать или удалить эти данные.",
+                "Deleting this data will permanently remove your account, and this cannot be recovered.": 
+                    "Удаление этих данных навсегда удалит ваш аккаунт, и это нельзя будет восстановить.",
+                "Download": "Скачать",
+                "Delete": "Удалить"
+            };
+
+            document.querySelectorAll("h1, h2, h3, h4, h5, label, a, button, .nav-link, .form-label, .card-title, p").forEach(el => {
+                const text = el.textContent.trim();
+                if (translations[text]) {
+                    el.textContent = translations[text];
+                }
+            });
+        });
+    </script>
+</body>
+</html>

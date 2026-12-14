@@ -1,0 +1,36 @@
+@model IEnumerable<Shmonin.Models.Product>
+
+<h2>Панель администратора: Товары</h2>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-secondary">Товары</a>
+    <a asp-action="Users" class="btn btn-primary">Пользователи</a>
+    <a asp-action="Create" class="btn btn-success ms-2">Добавить товар</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Описание</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.Description</td>
+                <td>
+                    <form asp-action="DeleteProduct" method="post" onsubmit="return confirm('Удалить товар?');">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm btn-danger">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
